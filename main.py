@@ -20,9 +20,13 @@ except FileNotFoundError:
 
 
 ordenado = sorted(contagem.items(), key=lambda item: item[1], reverse=True)
-for ip, total in ordenado:
-    if total >= 10:    
-        print(f'{ip}: {total} ALERTA')
-    else:
-        print(f'{ip}: {total}')
-    print(f" usuários: {', '.join(usuarios[ip])}")
+with open('relatorio.txt', 'w') as saida:
+    for ip, total in ordenado:
+        if total >= 10:    
+            print(f'{ip}: {total} ALERTA')
+            saida.write(f'{ip}: {total} ALERTA\n')
+        else:
+            print(f'{ip}: {total}')
+            saida.write(f'{ip}: {total}\n')
+        print(f" usuários: {', '.join(usuarios[ip])}")
+        saida.write(f" usuários: {', '.join(usuarios[ip])}\n")
