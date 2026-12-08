@@ -16,6 +16,10 @@ except FileNotFoundError:
 
 ordenado = sorted(contagem.items(), key=lambda item: item[1], reverse=True)
 for ip, total in ordenado:
-    print(f'{ip}: {total}')
+    if total >= 10:    
+        print(f'{ip}: {total} ALERTA')
+    else:
+        print(f'{ip}: {total}')
+
 
                 
